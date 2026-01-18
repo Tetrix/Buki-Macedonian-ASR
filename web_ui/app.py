@@ -1,17 +1,13 @@
 import spaces
 import os
-# os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
-
 import gc
 from functools import partial
+
 import gradio as gr
 import torch
-from speechbrain.inference.interfaces import Pretrained, foreign_class
-from transformers import T5Tokenizer, T5ForConditionalGeneration
-import librosa
-import whisper_timestamped as whisper
-from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline, Wav2Vec2ForCTC, AutoProcessor
+from speechbrain.inference.interfaces import foreign_class
 from speechbrain.inference.VAD import VAD
+from transformers import T5Tokenizer, T5ForConditionalGeneration
     
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
